@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zenth Translator</title>
+  <style>
+    body {
+      background: #111;
+      color: #eee;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #222;
+      color: #fff;
+      border: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      margin-right: 10px;
+      cursor: pointer;
+      background: #444;
+      color: #fff;
+      border: none;
+    }
+    .output {
+      background: #222;
+      padding: 10px;
+      font-size: 1.4em;
+      margin-top: 15px;
+      border: 1px solid #333;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>Zenth Translator</h1>
+  <textarea id="inputText" placeholder="Enter English or Zenth..."></textarea><br>
+  <button onclick="toZenth()">English → Zenth</button>
+  <button onclick="toEnglish()">Zenth → English</button>
+
+  <div class="output" id="outputText">Translation appears here...</div>
+
+  <script>
+    // English → Zenth dictionary
+    const engToZenth = {
+      "hello": "nualis",
+      "i": "ve",
+      "am": "em",
+      "is": "em",
+      "and": "an",
+      "you": "ta",
+      "love": "elari",
+      "created": "vethra",
+      "create": "vethra",
+      "the": "ka",
+      "language": "zenthari",
+      "zenth": "zenth",
+      "chatgpt": "sevalir",
+      "using": "via",
+      "zach": "zach"
+    };
+
+    // Reverse: Zenth → English
+    const zenthToEng = {};
+    for (const [eng, zen] of Object.entries(engToZenth)) {
+      zenthToEng[zen] = eng;
+    }
+
+    // Scrambled Zenth Alphabet
+    const zenthAlphabet = {
+      "a": "𐊜", "b": "𐊗", "c": "𐊍", "d": "𐊅",
+      "e": "𐊴", "f": "𐊇", "g": "𐊈", "h": "𐊉",
+      "i": "𐊡", "j": "𐊊", "k": "𐊋", "l": "𐊠",
+      "m": "𐊓", "n": "𐊧", "o": "𐊵", "p": "𐊔",
+      "q": "𐊕", "r": "𐊽", "s": "𐊢", "t": "𐊑",
+      "u": "𐊫", "v": "𐊶", "w": "𐊘", "x": "𐊙",
+      "y": "𐊚", "z": "𐊂"
+    };
+
+    // Reverse transliteration alphabet
+    const reversedAlphabet = {};
+    for (const [char, glyph] of Object.entries(zenthAlphabet)) {
+      reversedAlphabet[glyph] = char;
+    }
+
+    // Convert regular text to Zenth glyphs
+    function applyZenthAlphabet(text) {
+      return text.split('').map(char => {
+        const lower = char.toLowerCase();
+        return zenthAlphabet[lower] || char;
+      }).join('');
+    }
+
+    // Convert Zenth glyphs to English letters
+    function reverseZenthAlphabet(text) {
+      let result = "";
+      for (let char of text) {
+        result += Object.entries(zenthAlphabet).find(([k, v]) => v === char)?.[0] || char;
+      }
+      return result;
+    }
+
+    function toZenth() {
+      const input = document.getElementById("inputText").value.toLowerCase();
+      const words = input.split(/\s+/);
+      const translatedWords = words.map(word => engToZenth[word] || word);
+      const joined = translatedWords.join(" ");
+      document.getElementById("outputText").textContent = applyZenthAlphabet(joined);
+    }
+
+    function toEnglish() {
+      const input = document.getElementById("inputText").value;
+      const raw = reverseZenthAlphabet(input.toLowerCase());
+      const words = raw.split(/\s+/);
+      const translatedWords = words.map(word => zenthToEng[word] || word);
+      document.getElementById("outputText").textContent = translatedWords.join(" ");
+    }
+  </script>
+</body>
+</html>
